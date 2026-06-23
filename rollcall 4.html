@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=yes">
+    <title>点名器 · 高对比鲜亮版</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background: #ffffff;  /* 纯白底，干净透亮 */
+            font-family: -apple-system, 'Segoe UI', system-ui, 'Helvetica Neue', sans-serif;
+            padding: 12px 12px 40px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* 头部 - 鲜艳渐变 */
+        .hero {
+            background: linear-gradient(135deg, #ff6b35, #ec4899);
+            border-radius: 32px;
+            padding: 16px 12px;
+            margin-bottom: 20px;
+            color: white;
+            text-align: center;
+            box-shadow: 0 12px 20px -8px rgba(255, 107, 53, 0.4);
+        }
+        h1 {
+            font-size: 1.8rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+        .hero p {
+            font-size: 0.8rem;
+            opacity: 0.92;
+            margin-top: 5px;
+        }
+
+        /* 卡片：纯白 + 明显阴影 + 无灰色边框 */
+        .card {
+            background: white;
+            border-radius: 32px;
+            padding: 18px 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+            border: none;
+        }
+        .card-title {
+            font-weight: 800;
+            font-size: 1.3rem;
+            margin-bottom: 16px;
+            color: #0f172a;
+            border-left: 6px solid #ff6b35;
+            padding-left: 14px;
+        }
+
+        /* 控制行 */
+        .flex-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+        .ctrl-group {
+            background: #f0fdf4;
+            border-radius: 56px;
+            padding: 6px 18px;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: inset 0 0 0 1px #d1fae5;
+        }
+        .ctrl-group label {
+            font-weight: 700;
+            color: #0f172a;
+            font-size: 0.95rem;
+        }
+        input, button {
+            font-family: inherit;
+            border: none;
+            outline: none;
+        }
+        .num-input {
+            width: 70px;
+            background: #f8fafc;
+            border-radius: 40px;
+            padding: 8px 8px;
+            text-align: center;
+            font-weight: 700;
+            font-size: 1rem;
+            border: 1px solid #e2e8f0;
+        }
+        button {
+            background: #3b82f6;
+            color: white;
+            font-weight: 700;
+            padding: 8px 20px;
+            border-radius: 40px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: 0.1s;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        button:active {
+            transform: scale(0.96);
+        }
+        .btn-outline {
+            background: #f1f5f9;
+            color: #0f172a;
+            border: 1px solid #cbd5e1;
+            box-shadow: none;
+        }
+
+        /* 查询 + 手动行 - 清晰分隔 */
+        .query-row, .manual-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: #ffffff;
+            border-radius: 56px;
+            padding: 5px 12px 5px 18px;
+            margin-top: 14px;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+        .query-row input, .manual-row input {
+            flex: 1;
+            background: #f8fafc;
+            border-radius: 40px;
+            padding: 11px 14px;
+            font-size: 1rem;
+            border: 1px solid #e2e8f0;
+            min-width: 0;
+            font-weight: 500;
+        }
+        .query-row button, .manual-row button {
+            background: #ff6b35;
+            padding: 9px 22px;
+            font-size: 0.9rem;
+            white-space: nowrap;
+            box-shadow: 0 2px 8px rgba(255, 107, 53, 0.4);
+        }
+        .manual-row button {
+            background: #10b981;
+            box-shadow: 0 2px 8px rgba(16, 185, 129, 0.4);
+        }
+        .info-badge {
+            background: #0f172a;
+            color: #facc15;
+            border-radius: 40px;
+            padding: 7px 16px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-align: center;
+        }
+
+        /* 主要操作按钮 - 高饱和渐变 */
+        .big-btn {
+            background: linear-gradient(105deg, #ff6b35, #ec4899);
+            width: 100%;
+            font-size: 1.25rem;
+            padding: 14px;
+            font-weight: 800;
+            margin: 12px 0;
+            border-radius: 60px;
+            box-shadow: 0 8px 20px rgba(236, 72, 153, 0.35);
+            letter-spacing: 1px;
+        }
+
+        /* 课堂按钮组 - 鲜亮纯色 */
+        .session-buttons {
+            display: flex;
+            gap: 12px;
+            margin: 12px 0;
+        }
+        .session-buttons button {
+            flex: 1;
+            font-size: 0.95rem;
+            padding: 10px;
+            font-weight: 700;
+        }
+        .session-buttons .btn-start { background: #10b981; box-shadow: 0 2px 8px rgba(16,185,129,0.35);}
+        .session-buttons .btn-next { background: #f97316; box-shadow: 0 2px 8px rgba(249,115,22,0.35);}
+        .session-buttons .btn-end { background: #ef4444; box-shadow: 0 2px 8px rgba(239,68,68,0.35);}
+        .session-progress {
+            background: #f0fdf4;
+            border-radius: 36px;
+            padding: 10px;
+            font-size: 0.85rem;
+            text-align: center;
+            font-weight: 700;
+            color: #0f172a;
+            border: 1px solid #d1fae5;
+        }
+
+        /* 点名结果 - 色彩鲜明 */
+        .result-area {
+            background: #fff7ed;
+            border-radius: 28px;
+            padding: 14px;
+            margin-top: 14px;
+            border: 1px solid #fed7aa;
+        }
+        .chips-wrapper {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-top: 10px;
+        }
+        .chip {
+            background: linear-gradient(145deg, #fbbf24, #f97316);
+            padding: 10px 4px;
+            border-radius: 56px;
+            text-align: center;
+            font-weight: 800;
+            font-size: 1.1rem;
+            color: #2d1f00;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        /* 学生网格 - 热度用背景色深度区分 */
+        .student-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 14px;
+            margin: 12px 0;
+        }
+        .student-card {
+            border-radius: 28px;
+            padding: 12px 4px;
+            text-align: center;
+            font-weight: 800;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+            cursor: pointer;
+            transition: 0.1s;
+        }
+        /* 热度配色 - 从白到深，一目了然 */
+        .hot-0 { background: #ffffff; border-left: 6px solid #cbd5e1; }
+        .hot-1 { background: #fee2e2; border-left: 6px solid #f43f5e; }
+        .hot-2 { background: #ffedd5; border-left: 6px solid #f97316; }
+        .hot-3 { background: #d9f99d; border-left: 6px solid #65a30d; }
+        .hot-many { background: #bae6fd; border-left: 6px solid #0891b2; }
+        .student-id {
+            font-size: 1.4rem;
+            font-weight: 900;
+            color: #0f172a;
+        }
+        .student-stats {
+            font-size: 0.75rem;
+            font-weight: 700;
+            margin-top: 8px;
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            background: rgba(0,0,0,0.04);
+            padding: 4px;
+            border-radius: 28px;
+        }
+        .sort-btn {
+            background: #8b5cf6;
+            padding: 6px 18px;
+            font-size: 0.85rem;
+            border-radius: 40px;
+            font-weight: 700;
+            box-shadow: 0 2px 6px rgba(139,92,246,0.35);
+        }
+
+        /* 历史记录 - 清爽可读 */
+        .history-list {
+            margin-top: 10px;
+        }
+        .history-item {
+            background: #fefce8;
+            border-radius: 28px;
+            padding: 14px 16px;
+            margin-bottom: 12px;
+            border-left: 6px solid #f97316;
+            cursor: pointer;
+            transition: 0.1s;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+        .history-ids {
+            font-size: 1.05rem;
+            font-weight: 800;
+            color: #0f172a;
+            word-break: break-all;
+            line-height: 1.4;
+            margin-bottom: 8px;
+        }
+        .history-meta {
+            font-size: 0.7rem;
+            color: #475569;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 6px;
+            font-weight: 600;
+        }
+        .history-time-detail {
+            display: none;
+            margin-top: 10px;
+            padding-top: 8px;
+            border-top: 1px solid #e2e8f0;
+            font-size: 0.7rem;
+            color: #334155;
+        }
+        .history-item.expanded .history-time-detail {
+            display: block;
+        }
+        .del-history {
+            background: #ef4444;
+            padding: 4px 14px;
+            font-size: 0.7rem;
+            border-radius: 30px;
+            font-weight: 600;
+        }
+        .empty-history {
+            text-align: center;
+            color: #94a3b8;
+            padding: 28px;
+            font-size: 0.85rem;
+            background: #f8fafc;
+            border-radius: 32px;
+        }
+        footer {
+            text-align: center;
+            font-size: 0.7rem;
+            color: #64748b;
+            margin-top: 20px;
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="hero">
+        <h1>点名器</h1>
+        <p>次数衰减 · 高对比鲜亮版</p>
+    </div>
+
+    <!-- 控制卡 -->
+    <div class="card">
+        <div class="card-title">控制台</div>
+        <div class="flex-row">
+            <div class="ctrl-group">
+                <label>总人数</label>
+                <input type="number" id="studentCount" class="num-input" min="1" max="200" value="49" step="1">
+                <button id="applyCountBtn" class="btn-outline">调整</button>
+            </div>
+            <button id="resetProbBtn" class="btn-outline">重置日期</button>
+        </div>
+        <div class="query-row">
+            <input type="number" id="queryStudentId" placeholder="输入学号查询">
+            <button id="queryBtn">查询</button>
+            <div id="queryResult" class="info-badge">结果</div>
+        </div>
+        <div class="manual-row">
+            <input type="number" id="manualStudentId" placeholder="手动叫号 (学号)">
+            <button id="manualCallBtn">记录点名</button>
+        </div>
+    </div>
+
+    <!-- 点名操作卡 -->
+    <div class="card">
+        <div class="card-title">点名操作</div>
+        <div class="flex-row">
+            <div class="ctrl-group">
+                <label>随机抽取</label>
+                <input type="number" id="pickNum" class="num-input" min="6" max="9" value="7" step="1">
+                <span>人</span>
+            </div>
+            <span style="background:#fde68a; padding:4px 14px; border-radius:30px; font-size:0.8rem; font-weight:700;">6~9人</span>
+        </div>
+        <button id="doPickBtn" class="big-btn">⚡ 一键随机抽取 ⚡</button>
+        <div class="session-buttons">
+            <button id="startSessionBtn" class="btn-start">开始课堂</button>
+            <button id="nextStudentBtn" class="btn-next">下一位</button>
+            <button id="endSessionBtn" class="btn-end">结束课堂</button>
+        </div>
+        <div id="sessionProgress" class="session-progress">未开始课堂</div>
+        <div id="selectedArea" style="display: none; margin-top: 14px;">
+            <div class="result-area">
+                <div style="display:flex; justify-content: space-between; margin-bottom:6px;">
+                    <strong style="font-size:1rem;">本次提问名单</strong>
+                    <button id="clearSelectedBtn" style="background:#64748b; padding:4px 14px;">清空</button>
+                </div>
+                <div id="selectedChips" class="chips-wrapper"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 学生榜 -->
+    <div class="card">
+        <div class="card-title" style="justify-content: space-between;">
+            <span>学生榜</span>
+            <button id="sortWeightBtn" class="sort-btn">按权重排序</button>
+        </div>
+        <div id="studentGrid" class="student-grid"></div>
+        <div style="font-size:0.7rem; text-align:center; margin-top:10px; background:#f1f5f9; padding:6px; border-radius:40px; font-weight:500;">点击卡片查详情 | 权重=(1-0.1×次数) 最低50%</div>
+    </div>
+
+    <!-- 历史记录 -->
+    <div class="card">
+        <div class="card-title" style="justify-content: space-between;">
+            <span>点名历史</span>
+            <button id="clearAllHistoryBtn" class="btn-outline">清空全部</button>
+        </div>
+        <div id="historyList" class="history-list"></div>
+    </div>
+    <footer>每次点名记录一组 | 点击历史条目展开时间详情</footer>
+</div>
+
+<script>
+    // ---------- 数据结构 ----------
+    let students = [];
+    let totalCount = 49;
+    let historyRecords = [];
+    const STORAGE_KEY = 'HighContrastRollCall';
+
+    let currentSortMode = 'id';
+    let sessionActive = false;
+    let sessionTotal = 7;
+    let sessionRemainingPool = [];
+    let sessionAlreadyPicked = [];
+
+    function getNowStr() {
+        const d = new Date();
+        return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;
+    }
+    function getTodayStr() {
+        const d = new Date();
+        return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+    }
+    function getWeight(pickCount) {
+        let f = 1 - (pickCount || 0) * 0.1;
+        return f < 0.5 ? 0.5 : f;
+    }
+    function getStudentWeight(s) { return getWeight(s.totalPickCount || 0); }
+
+    function addPicksAndHistory(pickedIds, typeDesc) {
+        if (!pickedIds.length) return;
+        const today = getTodayStr();
+        for (let id of pickedIds) {
+            let s = students.find(x => x.id === id);
+            if (s) { s.lastPickDate = today; s.totalPickCount = (s.totalPickCount || 0) + 1; }
+        }
+        historyRecords.unshift({ timeStr: getNowStr(), ids: [...pickedIds], type: typeDesc });
+        if (historyRecords.length > 150) historyRecords.pop();
+        saveAll();
+        renderGrid();
+        renderHistory();
+        let qv = document.getElementById('queryStudentId').value;
+        if (qv && !isNaN(parseInt(qv))) handleQuery();
+    }
+
+    function weightedPick(n, candidates) {
+        if (!candidates.length) return [];
+        if (n >= candidates.length) return [...candidates];
+        let arr = candidates.map(id => {
+            let s = students.find(x => x.id === id);
+            return { id, w: s ? getStudentWeight(s) : 1 };
+        });
+        let res = [];
+        for (let i = 0; i < n; i++) {
+            if (!arr.length) break;
+            let total = arr.reduce((s, x) => s + x.w, 0);
+            let r = Math.random() * total;
+            let acc = 0, idx = -1;
+            for (let j = 0; j < arr.length; j++) {
+                acc += arr[j].w;
+                if (r <= acc) { idx = j; break; }
+            }
+            if (idx === -1) idx = arr.length - 1;
+            res.push(arr[idx].id);
+            arr.splice(idx, 1);
+        }
+        return res;
+    }
+
+    function showResult(ids) {
+        let area = document.getElementById('selectedArea');
+        let chips = document.getElementById('selectedChips');
+        if (area && chips) {
+            area.style.display = 'block';
+            chips.innerHTML = ids.map(id => `<div class="chip">${id}</div>`).join('');
+            area.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+    }
+
+    function doRandom() {
+        let cnt = parseInt(document.getElementById('pickNum').value) || 7;
+        cnt = Math.min(9, Math.max(6, cnt));
+        if (!students.length) return alert("请先设置人数");
+        if (students.length < cnt) cnt = students.length;
+        let allIds = students.map(s => s.id);
+        let picked = weightedPick(cnt, allIds);
+        addPicksAndHistory(picked, `随机${cnt}人`);
+        showResult(picked);
+    }
+
+    function manualCall() {
+        let raw = document.getElementById('manualStudentId').value;
+        if (!raw) return alert("输入学号");
+        let id = parseInt(raw, 10);
+        if (isNaN(id)) return alert("数字无效");
+        let s = students.find(x => x.id === id);
+        if (!s) return alert(`学号 ${id} 不存在`);
+        addPicksAndHistory([id], `手动叫号`);
+        showResult([id]);
+        if (sessionActive && !sessionAlreadyPicked.includes(id)) {
+            sessionAlreadyPicked.push(id);
+            sessionRemainingPool = sessionRemainingPool.filter(x => x !== id);
+            updateSessionUI();
+        }
+        document.getElementById('manualStudentId').value = '';
+    }
+
+    function startSession() {
+        if (sessionActive) return alert("课堂进行中");
+        let target = parseInt(document.getElementById('pickNum').value) || 7;
+        target = Math.min(9, Math.max(6, target));
+        if (!students.length) return alert("无学生");
+        if (students.length < target) target = students.length;
+        sessionTotal = target;
+        let all = students.map(s => s.id);
+        for (let i = all.length - 1; i > 0; i--) {
+            let j = Math.floor(Math.random() * (i + 1));
+            [all[i], all[j]] = [all[j], all[i]];
+        }
+        sessionRemainingPool = [...all];
+        sessionAlreadyPicked = [];
+        sessionActive = true;
+        updateSessionUI();
+    }
+    function nextInSession() {
+        if (!sessionActive) return alert("未开始课堂");
+        if (sessionAlreadyPicked.length >= sessionTotal) return alert("已完成目标人数");
+        if (!sessionRemainingPool.length) return alert("池子空了");
+        let pick = weightedPick(1, sessionRemainingPool)[0];
+        if (!pick) return;
+        addPicksAndHistory([pick], `课堂下一位`);
+        sessionRemainingPool = sessionRemainingPool.filter(x => x !== pick);
+        sessionAlreadyPicked.push(pick);
+        showResult(sessionAlreadyPicked);
+        updateSessionUI();
+        if (sessionAlreadyPicked.length >= sessionTotal) document.getElementById('sessionProgress').innerHTML = `✅ 课堂完成！已提问 ${sessionTotal} 人`;
+    }
+    function endSession() {
+        sessionActive = false;
+        sessionRemainingPool = [];
+        sessionAlreadyPicked = [];
+        document.getElementById('sessionProgress').innerHTML = `课堂已结束`;
+    }
+    function updateSessionUI() {
+        document.getElementById('sessionProgress').innerHTML = `🎯 课堂中 | 目标 ${sessionTotal} | 已提 ${sessionAlreadyPicked.length} | 剩 ${sessionRemainingPool.length}`;
+    }
+
+    function renderGrid() {
+        let grid = document.getElementById('studentGrid');
+        if (!grid) return;
+        let copy = [...students];
+        if (currentSortMode === 'weight') {
+            copy.sort((a,b) => {
+                let wa = getStudentWeight(a), wb = getStudentWeight(b);
+                return wa !== wb ? wa - wb : a.id - b.id;
+            });
+        } else copy.sort((a,b) => a.id - b.id);
+        let html = '';
+        for (let s of copy) {
+            let cnt = s.totalPickCount || 0;
+            let wp = Math.round(getStudentWeight(s) * 100);
+            let cls = 'hot-0';
+            if (cnt === 0) cls = 'hot-0';
+            else if (cnt <= 2) cls = 'hot-1';
+            else if (cnt <= 5) cls = 'hot-2';
+            else if (cnt <= 9) cls = 'hot-3';
+            else cls = 'hot-many';
+            let today = getTodayStr();
+            let recent = s.lastPickDate === today ? '⭐' : '';
+            html += `<div class="student-card ${cls}" data-id="${s.id}">
+                        <div class="student-id">${s.id}</div>
+                        <div class="student-stats">
+                            <span>${cnt}次</span>
+                            <span>${wp}%</span>
+                            ${recent ? '<span>⭐</span>' : ''}
+                        </div>
+                    </div>`;
+        }
+        grid.innerHTML = html;
+        document.querySelectorAll('.student-card').forEach(el => {
+            el.addEventListener('click', () => {
+                let id = parseInt(el.getAttribute('data-id'));
+                if (!isNaN(id)) queryById(id);
+            });
+        });
+    }
+    function queryById(id) {
+        let s = students.find(x => x.id === id);
+        if (!s) return (document.getElementById('queryResult').innerText = '无');
+        let cnt = s.totalPickCount || 0;
+        let wp = Math.round(getStudentWeight(s) * 100);
+        document.getElementById('queryResult').innerHTML = `${id} | ${cnt}次 | ${wp}%`;
+    }
+    function handleQuery() {
+        let v = document.getElementById('queryStudentId').value;
+        if (!v) return;
+        let id = parseInt(v, 10);
+        if (isNaN(id)) return (document.getElementById('queryResult').innerHTML = '数字');
+        queryById(id);
+    }
+
+    function renderHistory() {
+        let container = document.getElementById('historyList');
+        if (!container) return;
+        if (!historyRecords.length) {
+            container.innerHTML = '<div class="empty-history">暂无点名记录</div>';
+            return;
+        }
+        let html = '';
+        for (let i = 0; i < historyRecords.length; i++) {
+            let rec = historyRecords[i];
+            let idsStr = rec.ids.join('、');
+            let dateShort = rec.timeStr.slice(0, 10);
+            let timeDetail = rec.timeStr;
+            let typeLabel = rec.type;
+            html += `<div class="history-item" data-idx="${i}">
+                        <div class="history-ids">${idsStr}</div>
+                        <div class="history-meta">
+                            <span>${dateShort} · ${typeLabel}</span>
+                            <button class="del-history" data-idx="${i}">删除</button>
+                        </div>
+                        <div class="history-time-detail">📅 ${timeDetail}</div>
+                    </div>`;
+        }
+        container.innerHTML = html;
+        document.querySelectorAll('.history-item').forEach(item => {
+            item.addEventListener('click', (e) => {
+                if (e.target.classList.contains('del-history')) return;
+                item.classList.toggle('expanded');
+            });
+            let delBtn = item.querySelector('.del-history');
+            if (delBtn) {
+                delBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    let idx = parseInt(delBtn.getAttribute('data-idx'));
+                    if (!isNaN(idx) && idx >= 0 && idx < historyRecords.length) {
+                        historyRecords.splice(idx, 1);
+                        saveAll();
+                        renderHistory();
+                    }
+                });
+            }
+        });
+    }
+
+    function clearAllHistory() {
+        if (confirm("清空所有历史记录？")) { historyRecords = []; saveAll(); renderHistory(); }
+    }
+    function resetBaseline() {
+        if (confirm("重置上次点名日期，保留累计次数？")) {
+            students.forEach(s => s.lastPickDate = null);
+            saveAll();
+            renderGrid();
+        }
+    }
+    function adjustCount(newCnt) {
+        if (newCnt < 1) newCnt = 1;
+        let old = students.length;
+        if (newCnt > old) {
+            for (let i = old + 1; i <= newCnt; i++) students.push({ id: i, lastPickDate: null, totalPickCount: 0 });
+        } else if (newCnt < old) {
+            students = students.slice(0, newCnt);
+        }
+        totalCount = newCnt;
+        saveAll();
+        renderGrid();
+        if (sessionActive) endSession();
+    }
+    function toggleSort() {
+        currentSortMode = currentSortMode === 'id' ? 'weight' : 'id';
+        document.getElementById('sortWeightBtn').innerHTML = currentSortMode === 'id' ? '按权重排序' : '按学号排序';
+        renderGrid();
+    }
+
+    function saveAll() {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({ students, totalCount, historyRecords }));
+    }
+    function loadAll() {
+        let raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+            try {
+                let data = JSON.parse(raw);
+                if (data.students && data.students.length) {
+                    students = data.students;
+                    totalCount = students.length;
+                    students.forEach(s => {
+                        if (s.totalPickCount === undefined) s.totalPickCount = 0;
+                        if (!s.lastPickDate) s.lastPickDate = null;
+                        if (typeof s.id !== 'number') s.id = Number(s.id);
+                    });
+                    historyRecords = data.historyRecords || [];
+                    document.getElementById('studentCount').value = totalCount;
+                    renderGrid();
+                    renderHistory();
+                    return;
+                }
+            } catch(e) {}
+        }
+        students = [];
+        for (let i = 1; i <= 49; i++) students.push({ id: i, lastPickDate: null, totalPickCount: 0 });
+        totalCount = 49;
+        historyRecords = [];
+        saveAll();
+        renderGrid();
+        renderHistory();
+    }
+
+    function bindEvents() {
+        document.getElementById('doPickBtn').onclick = doRandom;
+        document.getElementById('applyCountBtn').onclick = () => {
+            let v = parseInt(document.getElementById('studentCount').value);
+            if (isNaN(v)) v = 49;
+            adjustCount(v);
+            document.getElementById('studentCount').value = students.length;
+        };
+        document.getElementById('resetProbBtn').onclick = resetBaseline;
+        document.getElementById('queryBtn').onclick = handleQuery;
+        document.getElementById('manualCallBtn').onclick = manualCall;
+        document.getElementById('startSessionBtn').onclick = startSession;
+        document.getElementById('nextStudentBtn').onclick = nextInSession;
+        document.getElementById('endSessionBtn').onclick = endSession;
+        document.getElementById('sortWeightBtn').onclick = toggleSort;
+        document.getElementById('clearAllHistoryBtn').onclick = clearAllHistory;
+        document.getElementById('clearSelectedBtn')?.addEventListener('click', () => {
+            document.getElementById('selectedArea').style.display = 'none';
+            document.getElementById('selectedChips').innerHTML = '';
+        });
+        document.getElementById('queryStudentId').addEventListener('keypress', e => { if (e.key === 'Enter') handleQuery(); });
+        document.getElementById('manualStudentId').addEventListener('keypress', e => { if (e.key === 'Enter') manualCall(); });
+    }
+
+    loadAll();
+    bindEvents();
+    renderGrid();
+</script>
+</body>
+</html>
